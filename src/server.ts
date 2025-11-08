@@ -12,14 +12,16 @@ const server = new McpServer({
     version: "1.0.0",
 });
 
-server.tool(
+server.registerTool(
     "list_characters",
-    "Get a list of Touhou characters from the Touhou Wiki",
     {
-        title: "List characters",
-        readOnlyHint: true,
-        openWorldHint: true,
-        idempotentHint: true,
+        description: "Get a list of Touhou characters from the Touhou Wiki",
+        annotations: {
+            title: "List characters",
+            readOnlyHint: true,
+            openWorldHint: true,
+            idempotentHint: true,
+        },
     },
     async () => {
         const characters = await listCharacters();
@@ -42,17 +44,20 @@ server.tool(
     }
 );
 
-server.tool(
+server.registerTool(
     "search_character",
-    "Search for a character on Touhou Wiki and return the URL if found. IMPORTANT: Always use the character's first name or full name (e.g., 'Reimu', 'Reimu Hakurei', or 'Hakurei Reimu'). Never search by surname only (e.g., just 'Hakurei') as it leads to disambiguation pages and incorrect results.",
     {
-        characterName: characterNameSchema,
-    },
-    {
-        title: "Search character",
-        readOnlyHint: true,
-        openWorldHint: true,
-        idempotentHint: true,
+        description:
+            "Search for a character on Touhou Wiki and return the URL if found. IMPORTANT: Always use the character's first name or full name (e.g., 'Reimu', 'Reimu Hakurei', or 'Hakurei Reimu'). Never search by surname only (e.g., just 'Hakurei') as it leads to disambiguation pages and incorrect results.",
+        inputSchema: {
+            characterName: characterNameSchema,
+        },
+        annotations: {
+            title: "Search character",
+            readOnlyHint: true,
+            openWorldHint: true,
+            idempotentHint: true,
+        },
     },
     async ({ characterName }) => {
         const result = await searchCharacter(characterName);
@@ -76,17 +81,20 @@ server.tool(
     }
 );
 
-server.tool(
+server.registerTool(
     "get_character_info",
-    "Retrieve detailed information about a Touhou character from Touhou Wiki, including appearance, personality, relationships, abilities, and other details. IMPORTANT: Always use the character's first name or full name (e.g., 'Reimu', 'Reimu Hakurei', or 'Hakurei Reimu'). Never search by surname only (e.g., just 'Hakurei') as it leads to disambiguation pages and incorrect results.",
     {
-        characterName: characterNameSchema,
-    },
-    {
-        title: "Get character info",
-        readOnlyHint: true,
-        openWorldHint: true,
-        idempotentHint: true,
+        description:
+            "Retrieve detailed information about a Touhou character from Touhou Wiki, including appearance, personality, relationships, abilities, and other details. IMPORTANT: Always use the character's first name or full name (e.g., 'Reimu', 'Reimu Hakurei', or 'Hakurei Reimu'). Never search by surname only (e.g., just 'Hakurei') as it leads to disambiguation pages and incorrect results.",
+        inputSchema: {
+            characterName: characterNameSchema,
+        },
+        annotations: {
+            title: "Get character info",
+            readOnlyHint: true,
+            openWorldHint: true,
+            idempotentHint: true,
+        },
     },
     async ({ characterName }) => {
         const info = await getCharacterInfo(characterName);
