@@ -15,7 +15,14 @@ export async function searchCharacter(characterName: string) {
     const pageTitle = $("h1.firstHeading").text().trim();
     const canonicalUrl = $('link[rel="canonical"]').attr("href");
 
-    if (pageTitle && (canonicalUrl || finalUrl.includes("/wiki/"))) {
+    const isDisambiguation =
+        $(".disambig, .dmbox, #disambigbox").length > 0 ||
+        $(".mw-normal-catlinks a")
+            .map((_, el) => $(el).text())
+            .get()
+            .includes("Disambiguations");
+
+    if (pageTitle && !isDisambiguation && (canonicalUrl || finalUrl.includes("/wiki/"))) {
         const url = canonicalUrl || finalUrl;
         return {
             url,
