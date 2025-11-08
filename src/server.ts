@@ -12,31 +12,47 @@ const server = new McpServer({
     version: "1.0.0",
 });
 
-server.tool("list_characters", "Get a list of Touhou characters", async () => {
-    const characters = await listCharacters();
+server.tool(
+    "list_characters",
+    "Get a list of Touhou characters from the Touhou Wiki",
+    {
+        title: "List characters",
+        readOnlyHint: true,
+        openWorldHint: true,
+        idempotentHint: true,
+    },
+    async () => {
+        const characters = await listCharacters();
 
-    return {
-        content: [
-            {
-                type: "text",
-                text: JSON.stringify(
-                    {
-                        characters,
-                        count: characters.length,
-                    },
-                    null,
-                    2
-                ),
-            },
-        ],
-    };
-});
+        return {
+            content: [
+                {
+                    type: "text",
+                    text: JSON.stringify(
+                        {
+                            characters,
+                            count: characters.length,
+                        },
+                        null,
+                        2
+                    ),
+                },
+            ],
+        };
+    }
+);
 
 server.tool(
     "search_character",
     "Search for a character on Touhou Wiki and return the URL if found",
     {
         characterName: characterNameSchema,
+    },
+    {
+        title: "Search character",
+        readOnlyHint: true,
+        openWorldHint: true,
+        idempotentHint: true,
     },
     async ({ characterName }) => {
         const url = await searchCharacter(characterName);
@@ -65,6 +81,12 @@ server.tool(
     "Retrieve detailed information about a Touhou character from Touhou Wiki, including appearance, personality, relationships, abilities, and other details",
     {
         characterName: characterNameSchema,
+    },
+    {
+        title: "Get character info",
+        readOnlyHint: true,
+        openWorldHint: true,
+        idempotentHint: true,
     },
     async ({ characterName }) => {
         const info = await getCharacterInfo(characterName);
