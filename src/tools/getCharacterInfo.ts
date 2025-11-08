@@ -18,18 +18,18 @@ interface CharacterInfo {
 }
 
 export async function getCharacterInfo(characterName: string) {
-    const characterUrl = await searchCharacter(characterName);
+    const result = await searchCharacter(characterName);
 
-    if (!characterUrl) {
+    if (!result) {
         throw new Error(`Character "${characterName}" not found`);
     }
 
-    const html = await fetchHtml(characterUrl);
+    const html = await fetchHtml(result.url);
     const $ = cheerio.load(html);
 
     const info: CharacterInfo = {
         name: $("h1.firstHeading").text().trim(),
-        url: characterUrl,
+        url: result.url,
     };
 
     $(".infobox tr").each((_, row) => {

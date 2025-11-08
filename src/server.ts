@@ -55,7 +55,7 @@ server.tool(
         idempotentHint: true,
     },
     async ({ characterName }) => {
-        const url = await searchCharacter(characterName);
+        const result = await searchCharacter(characterName);
 
         return {
             content: [
@@ -63,9 +63,9 @@ server.tool(
                     type: "text",
                     text: JSON.stringify(
                         {
-                            characterName,
-                            found: Boolean(url),
-                            url: url || null,
+                            characterName: result?.characterName || null,
+                            found: Boolean(result),
+                            url: result?.url || null,
                         },
                         null,
                         2

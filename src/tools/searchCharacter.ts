@@ -2,6 +2,11 @@ import * as cheerio from "cheerio";
 import { fetchHtml } from "@/utils/utils.js";
 import { TOUHOU_WIKI_BASE } from "./listCharacters.js";
 
+function extractCharacterNameFromUrl(url: string): string {
+    const urlPath = url.replace(TOUHOU_WIKI_BASE, "").replace("/wiki/", "");
+    return decodeURIComponent(urlPath.replace(/_/g, " "));
+}
+
 export async function searchCharacter(characterName: string) {
     const searchUrl = `${TOUHOU_WIKI_BASE}/index.php?search=${encodeURIComponent(characterName)}`;
     const html = await fetchHtml(searchUrl);
@@ -9,13 +14,25 @@ export async function searchCharacter(characterName: string) {
 
     const pageTitle = $("h1.firstHeading").text().trim();
     if (pageTitle?.toLowerCase().includes(characterName.toLowerCase())) {
-        return $('link[rel="canonical"]').attr("href") || null;
+        const url = $('link[rel="canonical"]').attr("href") || null;
+        return url
+            ? {
+                  url,
+                  characterName: extractCharacterNameFromUrl(url),
+              }
+            : null;
     }
 
     const firstResult = $(".mw-search-result-heading a").first();
     if (firstResult.length > 0) {
         const href = firstResult.attr("href");
-        return href ? `${TOUHOU_WIKI_BASE}${href}` : null;
+        if (href) {
+            const url = `${TOUHOU_WIKI_BASE}${href}`;
+            return {
+                url,
+                characterName: extractCharacterNameFromUrl(url),
+            };
+        }
     }
 
     return null;
