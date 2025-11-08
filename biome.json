@@ -1,0 +1,103 @@
+{
+    "$schema": "https://biomejs.dev/schemas/2.3.4/schema.json",
+    "vcs": {
+        "enabled": true,
+        "clientKind": "git",
+        "useIgnoreFile": true
+    },
+    "files": {
+        "ignoreUnknown": false
+    },
+    "formatter": {
+        "enabled": true,
+        "indentStyle": "space",
+        "bracketSameLine": false,
+        "bracketSpacing": true,
+        "formatWithErrors": true,
+        "indentWidth": 4,
+        "lineWidth": 120,
+        "expand": "always"
+    },
+    "linter": {
+        "enabled": true,
+        "rules": {
+            "recommended": true,
+            "style": "error",
+            "correctness": "error",
+            "performance": "error",
+            "security": "error",
+            "a11y": "error",
+            "complexity": "error",
+            "nursery": "error",
+            "suspicious": "error"
+        }
+    },
+    "javascript": {
+        "formatter": {
+            "enabled": true,
+            "quoteStyle": "double",
+            "arrowParentheses": "always",
+            "trailingCommas": "es5",
+            "indentWidth": 4,
+            "lineWidth": 120,
+            "expand": "always",
+            "indentStyle": "space",
+            "jsxQuoteStyle": "double",
+            "semicolons": "always",
+            "bracketSameLine": false,
+            "bracketSpacing": true,
+            "quoteProperties": "asNeeded"
+        }
+    },
+    "json": {
+        "formatter": {
+            "enabled": true,
+            "trailingCommas": "none",
+            "bracketSpacing": true,
+            "indentWidth": 4,
+            "lineWidth": 120,
+            "expand": "always",
+            "indentStyle": "space"
+        }
+    },
+    "assist": {
+        "enabled": true,
+        "actions": {
+            "source": {
+                "organizeImports": "on"
+            }
+        }
+    },
+    "overrides": [
+        {
+            "includes": [
+                "**/*.{js,ts,cjs,mjs,d.cts,d.mts,jsx,tsx,json,jsonc,astro,css}"
+            ],
+            "linter": {
+                "rules": {
+                    "style": {
+                        "noDefaultExport": "off",
+                        "useFilenamingConvention": "off"
+                    },
+                    "nursery": {
+                        "useExplicitType": "off",
+                        "noUnresolvedImports": "off"
+                    },
+                    "security": {
+                        "noSecrets": "off"
+                    },
+                    "suspicious": {
+                        "noUnknownAtRules": "off"
+                    },
+                    "correctness": {
+                        "useImportExtensions": "off",
+                        "noNodejsModules": "off"
+                    },
+                    "performance": {
+                        "noNamespaceImport": "off"
+                    }
+                }
+            }
+        }
+    ]
+}
