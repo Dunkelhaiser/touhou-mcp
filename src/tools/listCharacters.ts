@@ -17,17 +17,24 @@ const isValidCharacterEntry = (name: string) => !EXCLUDED_PREFIXES.some((prefix)
 export const TOUHOU_WIKI_BASE = "https://en.touhouwiki.net";
 
 export async function listCharacters() {
-    const url = `${TOUHOU_WIKI_BASE}/wiki/Category:Characters`;
-    const html = await fetchHtml(url);
-    const $ = cheerio.load(html);
-
     const characters: string[] = [];
-    $("#mw-pages .mw-category-group li a").each((_, el) => {
-        const name = $(el).text().trim();
-        if (name && isValidCharacterEntry(name)) {
-            characters.push(name);
-        }
-    });
+    let currentUrl = `${TOUHOU_WIKI_BASE}/wiki/Category:Characters`;
+
+    while (currentUrl) {
+        // biome-ignore lint: had to be done due to pagination
+        const html = await fetchHtml(currentUrl);
+        const $ = cheerio.load(html);
+
+        $("#mw-pages .mw-category-group li a").each((_, el) => {
+            const name = $(el).text().trim();
+            if (name && isValidCharacterEntry(name)) {
+                characters.push(name);
+            }
+        });
+
+        const nextPageLink = $("#mw-pages a:contains('next page')").attr("href");
+        currentUrl = nextPageLink ? `${TOUHOU_WIKI_BASE}${nextPageLink}` : "";
+    }
 
     return characters;
 }
