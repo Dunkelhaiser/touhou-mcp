@@ -16,7 +16,7 @@ const isValidCharacterEntry = (name: string) => !EXCLUDED_PREFIXES.some((prefix)
 
 export const TOUHOU_WIKI_BASE = "https://en.touhouwiki.net";
 
-export async function listCharacters() {
+export const listCharacters = async () => {
     const characters: string[] = [];
     let currentUrl = `${TOUHOU_WIKI_BASE}/wiki/Category:Characters`;
 
@@ -37,4 +37,4 @@ export async function listCharacters() {
     }
 
     return characters;
-}
+};

@@ -2,12 +2,12 @@ import * as cheerio from "cheerio";
 import { fetchHtmlWithUrl } from "@/utils/utils.js";
 import { TOUHOU_WIKI_BASE } from "./listCharacters.js";
 
-function extractCharacterNameFromUrl(url: string): string {
+const extractCharacterNameFromUrl = (url: string) => {
     const urlPath = url.replace(TOUHOU_WIKI_BASE, "").replace("/wiki/", "");
     return decodeURIComponent(urlPath.replace(/_/g, " "));
-}
+};
 
-export async function searchCharacter(characterName: string) {
+export const searchCharacter = async (characterName: string) => {
     const searchUrl = `${TOUHOU_WIKI_BASE}/index.php?search=${encodeURIComponent(characterName)}`;
     const { html, finalUrl } = await fetchHtmlWithUrl(searchUrl);
     const $ = cheerio.load(html);
@@ -37,4 +37,4 @@ export async function searchCharacter(characterName: string) {
     }
 
     return null;
-}
+};

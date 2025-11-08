@@ -17,7 +17,7 @@ interface CharacterInfo {
     relationships?: string;
 }
 
-export async function getCharacterInfo(characterName: string) {
+export const getCharacterInfo = async (characterName: string) => {
     const result = await searchCharacter(characterName);
 
     if (!result) {
@@ -92,4 +92,4 @@ export async function getCharacterInfo(characterName: string) {
     }
 
     return info;
-}
+};

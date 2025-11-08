@@ -1,4 +1,4 @@
-export async function fetchHtml(url: string) {
+export const fetchHtml = async (url: string) => {
     const response = await fetch(url);
 
     if (!response.ok) {
@@ -6,9 +6,9 @@ export async function fetchHtml(url: string) {
     }
 
     return await response.text();
-}
+};
 
-export async function fetchHtmlWithUrl(url: string) {
+export const fetchHtmlWithUrl = async (url: string) => {
     const response = await fetch(url);
 
     if (!response.ok) {
@@ -19,4 +19,4 @@ export async function fetchHtmlWithUrl(url: string) {
         html: await response.text(),
         finalUrl: response.url,
     };
-}
+};

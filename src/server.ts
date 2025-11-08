@@ -110,11 +110,11 @@ server.registerTool(
     }
 );
 
-async function main() {
+const main = async () => {
     const transport = new StdioServerTransport();
     await server.connect(transport);
     console.error("Touhou Wiki MCP Server running on stdio");
-}
+};
 
 main().catch((err: unknown) => {
     console.error("Fatal error:", err);
