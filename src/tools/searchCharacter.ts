@@ -13,8 +13,9 @@ export async function searchCharacter(characterName: string) {
     const $ = cheerio.load(html);
 
     const pageTitle = $("h1.firstHeading").text().trim();
-    if (pageTitle?.toLowerCase().includes(characterName.toLowerCase())) {
-        const canonicalUrl = $('link[rel="canonical"]').attr("href");
+    const canonicalUrl = $('link[rel="canonical"]').attr("href");
+
+    if (pageTitle && (canonicalUrl || finalUrl.includes("/wiki/"))) {
         const url = canonicalUrl || finalUrl;
         return {
             url,
