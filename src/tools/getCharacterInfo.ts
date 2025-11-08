@@ -2,11 +2,13 @@ import * as cheerio from "cheerio";
 import { fetchHtml } from "@/utils/utils.js";
 import { searchCharacter } from "./searchCharacter.js";
 
+const BR_TAG_REGEX = /<br\s*\/?>/gi;
+
 interface CharacterInfo {
     name: string;
     url: string;
     species?: string;
-    abilities?: string;
+    abilities?: string[];
     occupation?: string;
     age?: string;
     residence?: string;
@@ -33,14 +35,24 @@ export async function getCharacterInfo(characterName: string) {
     $(".infobox tr").each((_, row) => {
         const $row = $(row);
         const header = $row.find("th").text().trim().toLowerCase();
-        const value = $row.find("td").text().trim();
+        const $cell = $row.find("td");
 
-        if (value) {
-            if (header.includes("species")) info.species = value;
-            if (header.includes("abilities") || header.includes("ability")) info.abilities = value;
-            if (header.includes("occupation")) info.occupation = value;
-            if (header.includes("age")) info.age = value;
-            if (header.includes("residence") || header.includes("location")) info.residence = value;
+        if ($cell.length > 0) {
+            if (header.includes("abilities") || header.includes("ability")) {
+                const htmlContent = $cell.html() || "";
+                info.abilities = htmlContent
+                    .split(BR_TAG_REGEX)
+                    .map((ability) => cheerio.load(ability).text().trim())
+                    .filter(Boolean);
+            } else {
+                const value = $cell.text().trim();
+                if (value) {
+                    if (header.includes("species")) info.species = value;
+                    if (header.includes("occupation")) info.occupation = value;
+                    if (header.includes("age")) info.age = value;
+                    if (header.includes("residence") || header.includes("location")) info.residence = value;
+                }
+            }
         }
     });
 
