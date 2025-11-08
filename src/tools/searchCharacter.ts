@@ -1,5 +1,5 @@
 import * as cheerio from "cheerio";
-import { fetchHtml } from "@/utils/utils.js";
+import { fetchHtmlWithUrl } from "@/utils/utils.js";
 import { TOUHOU_WIKI_BASE } from "./listCharacters.js";
 
 function extractCharacterNameFromUrl(url: string): string {
@@ -9,18 +9,17 @@ function extractCharacterNameFromUrl(url: string): string {
 
 export async function searchCharacter(characterName: string) {
     const searchUrl = `${TOUHOU_WIKI_BASE}/index.php?search=${encodeURIComponent(characterName)}`;
-    const html = await fetchHtml(searchUrl);
+    const { html, finalUrl } = await fetchHtmlWithUrl(searchUrl);
     const $ = cheerio.load(html);
 
     const pageTitle = $("h1.firstHeading").text().trim();
     if (pageTitle?.toLowerCase().includes(characterName.toLowerCase())) {
-        const url = $('link[rel="canonical"]').attr("href") || null;
-        return url
-            ? {
-                  url,
-                  characterName: extractCharacterNameFromUrl(url),
-              }
-            : null;
+        const canonicalUrl = $('link[rel="canonical"]').attr("href");
+        const url = canonicalUrl || finalUrl;
+        return {
+            url,
+            characterName: extractCharacterNameFromUrl(url),
+        };
     }
 
     const firstResult = $(".mw-search-result-heading a").first();
