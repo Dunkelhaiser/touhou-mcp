@@ -22,24 +22,18 @@ export async function searchCharacter(characterName: string) {
             .get()
             .includes("Disambiguations");
 
-    if (pageTitle && !isDisambiguation && (canonicalUrl || finalUrl.includes("/wiki/"))) {
+    const isSearchResultsPage = pageTitle === "Search results" || finalUrl.includes("index.php?search=");
+
+    if (isSearchResultsPage || isDisambiguation) {
+        return null;
+    }
+
+    if (pageTitle && (canonicalUrl || finalUrl.includes("/wiki/"))) {
         const url = canonicalUrl || finalUrl;
         return {
             url,
             characterName: extractCharacterNameFromUrl(url),
         };
-    }
-
-    const firstResult = $(".mw-search-result-heading a").first();
-    if (firstResult.length > 0) {
-        const href = firstResult.attr("href");
-        if (href) {
-            const url = `${TOUHOU_WIKI_BASE}${href}`;
-            return {
-                url,
-                characterName: extractCharacterNameFromUrl(url),
-            };
-        }
     }
 
     return null;
