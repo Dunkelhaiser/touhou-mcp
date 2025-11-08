@@ -44,7 +44,7 @@ server.tool(
 
 server.tool(
     "search_character",
-    "Search for a character on Touhou Wiki and return the URL if found",
+    "Search for a character on Touhou Wiki and return the URL if found. IMPORTANT: Always use the character's first name or full name (e.g., 'Reimu', 'Reimu Hakurei', or 'Hakurei Reimu'). Never search by surname only (e.g., just 'Hakurei') as it leads to disambiguation pages and incorrect results.",
     {
         characterName: characterNameSchema,
     },
@@ -78,7 +78,7 @@ server.tool(
 
 server.tool(
     "get_character_info",
-    "Retrieve detailed information about a Touhou character from Touhou Wiki, including appearance, personality, relationships, abilities, and other details",
+    "Retrieve detailed information about a Touhou character from Touhou Wiki, including appearance, personality, relationships, abilities, and other details. IMPORTANT: Always use the character's first name or full name (e.g., 'Reimu', 'Reimu Hakurei', or 'Hakurei Reimu'). Never search by surname only (e.g., just 'Hakurei') as it leads to disambiguation pages and incorrect results.",
     {
         characterName: characterNameSchema,
     },
