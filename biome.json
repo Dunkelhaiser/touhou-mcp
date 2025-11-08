@@ -86,7 +86,8 @@
                     },
                     "nursery": {
                         "useExplicitType": "off",
-                        "noUnresolvedImports": "off"
+                        "noUnresolvedImports": "off",
+                        "useQwikValidLexicalScope": "off"
                     },
                     "security": {
                         "noSecrets": "off"
