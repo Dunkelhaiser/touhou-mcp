@@ -77,7 +77,12 @@
                 "rules": {
                     "style": {
                         "noDefaultExport": "off",
-                        "useFilenamingConvention": "off"
+                        "useFilenamingConvention": "off",
+                        "useBlockStatements": "off"
+                    },
+                    "complexity": {
+                        "noExcessiveLinesPerFunction": "off",
+                        "noExcessiveCognitiveComplexity": "off"
                     },
                     "nursery": {
                         "useExplicitType": "off",
