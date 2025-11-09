@@ -62,11 +62,19 @@ export const getCharacterInfo = async (characterName: string) => {
         const $heading = $(heading);
         const title = $heading.find(".mw-headline").text().trim().toLowerCase();
 
-        if (title) {
+        if (
+            title.includes("appearance") ||
+            title.includes("design") ||
+            title.includes("personality") ||
+            title.includes("relationship") ||
+            title.includes("relations")
+        ) {
             let content = "";
             let $current = $heading.next();
 
-            while ($current.length > 0 && !$current.is("h2, h3")) {
+            const stopSelector = $heading.is("h2") ? "h2" : "h2, h3";
+
+            while ($current.length > 0 && !$current.is(stopSelector)) {
                 if ($current.is("p")) {
                     content += `${$current.text().trim()}\n\n`;
                 }
@@ -74,22 +82,26 @@ export const getCharacterInfo = async (characterName: string) => {
             }
 
             if (content.trim()) {
-                sections.set(title, content.trim());
+                let sectionType = "other";
+                if (title.includes("appearance") || title.includes("design")) {
+                    sectionType = "appearance";
+                } else if (title.includes("personality")) {
+                    sectionType = "personality";
+                } else if (title.includes("relationship") || title.includes("relations")) {
+                    sectionType = "relationships";
+                }
+
+                if (sectionType !== "other") {
+                    const existing = sections.get(sectionType);
+                    sections.set(sectionType, existing ? `${existing}\n\n${content.trim()}` : content.trim());
+                }
             }
         }
     });
 
-    for (const [title, content] of sections) {
-        if (title.includes("appearance") || title.includes("design")) {
-            info.appearance = content;
-        }
-        if (title.includes("personality")) {
-            info.personality = content;
-        }
-        if (title.includes("relationship") || title.includes("relations")) {
-            info.relationships = content;
-        }
-    }
+    info.appearance = sections.get("appearance");
+    info.personality = sections.get("personality");
+    info.relationships = sections.get("relationships");
 
     return info;
 };
