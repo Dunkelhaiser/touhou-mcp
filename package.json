@@ -8,7 +8,10 @@
         "dev": "tsx src/server.ts",
         "typecheck": "tsc --noEmit",
         "check": "biome check --write && pnpm typecheck",
-        "inspect": "set DANGEROUSLY_OMIT_AUTH=true && pnpm dlx @modelcontextprotocol/inspector pnpm run dev"
+        "inspect": "set DANGEROUSLY_OMIT_AUTH=true && pnpm dlx @modelcontextprotocol/inspector pnpm run dev",
+        "test": "vitest",
+        "test:ui": "vitest --ui",
+        "test:coverage": "vitest --coverage"
     },
     "keywords": [
         "touhou",
@@ -23,8 +26,12 @@
         "@biomejs/biome": "^2.3.4",
         "@commitlint/cli": "^20.1.0",
         "@commitlint/config-conventional": "^20.0.0",
+        "@vitest/coverage-v8": "4.0.8",
+        "@vitest/ui": "^4.0.8",
+        "happy-dom": "^20.0.10",
         "lefthook": "^2.0.2",
-        "tsx": "^4.20.6"
+        "tsx": "^4.20.6",
+        "vitest": "^4.0.8"
     },
     "dependencies": {
         "@modelcontextprotocol/inspector": "^0.17.2",
