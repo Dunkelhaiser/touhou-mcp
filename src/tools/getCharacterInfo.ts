@@ -57,9 +57,11 @@ export const getCharacterInfo = async (characterName: string) => {
     });
 
     const sections = new Map<string, string>();
+    const processedH2Indices = new Set<number>();
 
-    $("h2, h3").each((_, heading) => {
+    $("h2, h3").each((index, heading) => {
         const $heading = $(heading);
+        const isH2 = $heading.is("h2");
         const title = $heading.find(".mw-headline").text().trim().toLowerCase();
 
         if (
@@ -69,10 +71,24 @@ export const getCharacterInfo = async (characterName: string) => {
             title.includes("relationship") ||
             title.includes("relations")
         ) {
+            if (!isH2) {
+                let prevH2Index = -1;
+                const allHeadings = $("h2, h3").toArray();
+                for (let i = index - 1; i >= 0; i -= 1) {
+                    if ($(allHeadings[i]).is("h2")) {
+                        prevH2Index = i;
+                        break;
+                    }
+                }
+                if (prevH2Index !== -1 && processedH2Indices.has(prevH2Index)) {
+                    return;
+                }
+            }
+
             let content = "";
             let $current = $heading.next();
 
-            const stopSelector = $heading.is("h2") ? "h2" : "h2, h3";
+            const stopSelector = isH2 ? "h2" : "h2, h3";
 
             while ($current.length > 0 && !$current.is(stopSelector)) {
                 if ($current.is("p")) {
@@ -94,6 +110,10 @@ export const getCharacterInfo = async (characterName: string) => {
                 if (sectionType !== "other") {
                     const existing = sections.get(sectionType);
                     sections.set(sectionType, existing ? `${existing}\n\n${content.trim()}` : content.trim());
+
+                    if (isH2) {
+                        processedH2Indices.add(index);
+                    }
                 }
             }
         }
