@@ -15,20 +15,13 @@ export const searchCharacter = async (characterName: string) => {
     const pageTitle = $("h1.firstHeading").text().trim();
     const canonicalUrl = $('link[rel="canonical"]').attr("href");
 
-    const isDisambiguation =
-        $(".disambig, .dmbox, #disambigbox").length > 0 ||
-        $(".mw-normal-catlinks a")
-            .map((_, el) => $(el).text())
-            .get()
-            .includes("Disambiguations");
+    const categories = $(".mw-normal-catlinks a")
+        .map((_, el) => $(el).text())
+        .get();
 
-    const isSearchResultsPage = pageTitle === "Search results" || finalUrl.includes("index.php?search=");
+    const isCharacterPage = categories.some((cat) => cat === "Characters" || cat.endsWith(" Characters"));
 
-    if (isSearchResultsPage || isDisambiguation) {
-        return null;
-    }
-
-    if (pageTitle && (canonicalUrl || finalUrl.includes("/wiki/"))) {
+    if (pageTitle && isCharacterPage && (canonicalUrl || finalUrl.includes("/wiki/"))) {
         const url = canonicalUrl || finalUrl;
         return {
             url,
